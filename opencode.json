@@ -1,0 +1,21 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (host)",
+      "options": {
+        "baseURL": "http://host.docker.internal:11434/v1"
+      },
+      "models": {
+        "qwen2.5-coder:7b": { "name": "Qwen 2.5 Coder 7B" },
+        "llama3.1:8b": { "name": "Llama 3.1 8B" }
+      }
+    }
+  },
+  "model": "ollama/qwen2.5-coder:7b",
+  "permission": {
+    "edit": "allow",
+    "bash": "allow"
+  }
+}

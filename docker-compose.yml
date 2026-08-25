@@ -1,0 +1,25 @@
+services:
+  opencode:
+    build: .
+    image: opencode-sandbox
+    container_name: opencode-${PROJECT_NAME:-default}
+    ports:
+      - "127.0.0.1:${OPENCODE_PORT:-4096}:4096"
+    volumes:
+      # Project mounted at the SAME absolute path as on the host,
+      # so paths shown in the TUI match reality.
+      - "${PROJECT_DIR}:${PROJECT_DIR}"
+      # Persistent opencode state (sessions, auth) across container rebuilds
+      - opencode-data:/home/dev/.local/share/opencode
+      - opencode-config:/home/dev/.config/opencode
+    working_dir: "${PROJECT_DIR}"
+    environment:
+      # Local models on the host (Ollama / LM Studio)
+      - OLLAMA_HOST=http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    init: true
+
+volumes:
+  opencode-data:
+  opencode-config:
